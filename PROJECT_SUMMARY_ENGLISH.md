@@ -1,13 +1,15 @@
-# Dragon Real Estate Price Predictor
+# Dragon Real Estate
 
-## Project Summary
+## Project summary
 
-Dragon Real Estate Price Predictor is a machine learning project that predicts property prices using the Boston Housing dataset. It analyzes important housing features such as crime rate, average number of rooms, pollution level, property tax, and distance to employment centers to estimate the approximate market value of a property. The project demonstrates a practical application of data science and predictive analytics in the real estate industry.
+Dragon Real Estate estimates the median value of owner-occupied homes in a Boston census tract using data from the 1970 census. Its public demo turns the original Python notebook into a hands-on experiment. Select a typical, riverside or outlying tract, then change a feature such as average rooms per home. The estimate and its position among the 506 recorded tract values update together.
 
-The project begins with data loading and exploratory data analysis (EDA). It checks the dataset structure, missing values, and data types, and then uses descriptive statistics and visualizations to understand the distribution of each feature. A correlation matrix is used to identify the variables most strongly associated with the target variable, medv (median house value). After this analysis, the dataset is divided into training and testing sets so a machine learning model can be trained and validated.
+## Model and evaluation
 
-Python libraries such as pandas, NumPy, matplotlib, and scikit-learn are used throughout the project. These tools help clean and process the data, visualize patterns, and build a predictive model. The final outcome is a practical and data-driven system for estimating real estate prices, which can be useful for buyers, sellers, and investors who need a quick, informed property valuation.
+The browser model uses seven housing and location features. A Python pipeline learns the median fill values and scaling parameters from 404 training tracts, then fits a 100-tree Random Forest. The remaining 102 tracts are held out for testing. On these, the average absolute difference between the estimated and recorded median was $2,445. The root mean squared error was $3,734 and R² was 0.803.
 
-## Conclusion
+The browser evaluates the exported trees locally. The results are historical neighborhood medians in 1970 US dollars. The dataset caps recorded values at $50,000, which limits what the model can learn about its most expensive tracts.
 
-This project shows how raw housing data can be transformed into actionable insights through data analysis and machine learning. It highlights the value of feature selection, statistical exploration, and model training in solving a real-world problem in the housing market.
+## Live demo
+
+https://dragon-real-estate.dipanshupal314.chatgpt.site/
