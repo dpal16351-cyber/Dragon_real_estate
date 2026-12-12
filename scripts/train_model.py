@@ -1,6 +1,7 @@
-"""Rebuild the browser estimator from the project's Boston Housing table."""
+"""Export the fitted Boston Housing pipeline for Python and browser inference."""
 
 import json
+import pickle
 from pathlib import Path
 
 import numpy as np
@@ -96,8 +97,11 @@ def main():
     data = pd.read_csv(ROOT / "BostonHousing.csv")
     model, train, test = fit_model(data)
     artifact = build_artifact(model, data, train, test)
-    destination = ROOT / "docs" / "assets" / "model.json"
-    destination.write_text(json.dumps(artifact, separators=(",", ":"), allow_nan=False) + "\n")
+    assets = ROOT / "docs" / "assets"
+    browser_data = json.dumps(artifact, separators=(",", ":"), allow_nan=False) + "\n"
+    pipeline_data = pickle.dumps(model, protocol=5)
+    (assets / "model.json").write_text(browser_data, encoding="utf-8")
+    (assets / "Dragon.pkl").write_bytes(pipeline_data)
     print(json.dumps(artifact["metrics"], indent=2))
 
 

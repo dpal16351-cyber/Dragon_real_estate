@@ -1,6 +1,6 @@
 # Dragon Real Estate
 
-[Open the live housing estimator](https://dragon-real-estate.dipanshupal314.chatgpt.site)
+[Open the live housing estimator](https://dragon-real-estate.dipanshupal314.chatgpt.site) · [Download Dragon.pkl](https://dragon-real-estate.dipanshupal314.chatgpt.site/assets/Dragon.pkl)
 
 ## Project summary
 
@@ -33,6 +33,29 @@ python -m http.server 8000 --directory docs
 
 Open [localhost:8000](http://localhost:8000). The static app includes its model, fonts and photograph. Training is only needed to regenerate the model.
 
+## Use the trained model in Python
+
+[`Dragon.pkl`](docs/assets/Dragon.pkl) contains the fitted median imputer, standard scaler and Random Forest in one scikit-learn pipeline. With Python 3.12, run `python -m pip install -r requirements-train.txt` and use the following example from the repository root. It reproduces the **Typical** profile in the live demo.
+
+```python
+import pickle
+from pathlib import Path
+
+import pandas as pd
+
+with Path("docs/assets/Dragon.pkl").open("rb") as file:
+    model = pickle.load(file)
+
+profile = pd.DataFrame([{
+    "rm": 6.27, "age": 82.8, "dis": 3.26, "tax": 304,
+    "nox": 0.544, "ptratio": 18.4, "chas": 0,
+}])
+value = model.predict(profile)[0] * 1000
+print(f"${value:,.0f}")  # $21,128 in 1970 US dollars
+```
+
+Pass the seven raw inputs in the order shown above. The model predicts `medv` in thousands of dollars, so the example multiplies by 1,000.
+
 ## Rebuild the model
 
 Use Python 3.12 and run the following commands from the repository root.
@@ -42,7 +65,7 @@ python -m pip install -r requirements-train.txt
 python scripts/train_model.py
 ```
 
-The training script reads `BostonHousing.csv` and writes `docs/assets/model.json`. The artifact includes the fitted scaler, all tree splits and leaves, example profiles, test metrics and histogram bins. Browser inference is implemented in `docs/predict.mjs`.
+The training script reads `BostonHousing.csv` and exports both `docs/assets/Dragon.pkl` and `docs/assets/model.json` from the same fitted pipeline. The JSON includes the fitted scaler, tree splits and leaves, example profiles, test metrics and histogram bins. Browser inference is implemented in `docs/predict.mjs`.
 
 ## Sources
 
