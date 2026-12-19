@@ -1,6 +1,6 @@
 # Dragon Real Estate
 
-[Open the live housing estimator](https://dragon-real-estate.dipanshupal314.chatgpt.site) · [Download Dragon.pkl](https://dragon-real-estate.dipanshupal314.chatgpt.site/assets/Dragon.pkl)
+[Open the live housing estimator](https://dragon-real-estate.onrender.com/) · [Download Dragon.pkl](https://dragon-real-estate.onrender.com/assets/Dragon.pkl)
 
 ## Project summary
 
